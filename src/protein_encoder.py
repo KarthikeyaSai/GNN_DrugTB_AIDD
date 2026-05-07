@@ -29,7 +29,7 @@ from typing import Optional
 # ── Amino-acid vocabulary ─────────────────────────────────────────────────────
 AA_VOCAB = list("ACDEFGHIKLMNPQRSTVWY")  # 20 standard amino acids
 
-MAX_SEQ_LEN = 1200
+MAX_SEQ_LEN = 600
 
 # Physicochemical properties (normalised to roughly [0, 1])
 # Source: standard AAindex values, rescaled for convenience
