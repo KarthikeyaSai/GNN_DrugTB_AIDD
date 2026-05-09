@@ -100,6 +100,7 @@ def main():
     
     # 3. Training Loop
     best_val_rmse = float('inf')
+    history = []
     
     for epoch in range(1, EPOCHS + 1):
         train_loss = train_epoch(model, train_loader, optimizer, criterion)
@@ -107,10 +108,22 @@ def main():
         
         print(f"Epoch {epoch:02d} | Train Loss: {train_loss:.4f} | Val Loss: {val_loss:.4f} | RMSE: {val_rmse:.4f} | Pearson: {val_pearson:.4f}")
         
+        history.append({
+            'epoch': epoch,
+            'train_loss': train_loss,
+            'val_loss': val_loss,
+            'val_rmse': val_rmse,
+            'val_pearson': val_pearson
+        })
+        
         if val_rmse < best_val_rmse:
             best_val_rmse = val_rmse
             torch.save(model.state_dict(), "best_model.pt")
             print("  ★ Model saved!")
+
+    # Save history
+    pd.DataFrame(history).to_csv("train_history.csv", index=False)
+    print("Training history saved to train_history.csv")
 
     # 4. Final Test
     print("\n--- Final Test Evaluation ---")

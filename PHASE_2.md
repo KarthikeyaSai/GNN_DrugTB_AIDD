@@ -37,4 +37,23 @@ Phase 2 is complete when `python src/train.py` can execute without errors, proce
 ---
 
 ## 2. Work Completed in Phase 2
-*(This section will be updated once implementation is complete)*
+
+### ✅ Model Architecture (`src/model.py`)
+- **GAT Encoder**: Implemented a reusable `GATEncoder` class with 3 `GATConv` layers and Global Mean Pooling. It uses multi-head attention (4 heads) and ELU activations.
+- **DTI Predictor**: Implemented the `DTIPredictor` class which:
+    - Encodes drug graphs (54 features/node).
+    - Encodes protein residue graphs (24 features/node).
+    - Concatenates the 64-dimensional embeddings into a 128-dimensional vector.
+    - Passes the result through a 3-layer MLP to predict the $pK_d$ scalar.
+
+### ✅ Training Pipeline (`src/train.py`)
+- **Loss Function**: Mean Squared Error (MSE).
+- **Optimizer**: Adam with a learning rate of 0.0005.
+- **Metrics**: Tracks RMSE and Pearson Correlation during training and validation.
+- **Device Support**: Optimized for Apple Silicon (MPS) with a `FORCE_CPU` fallback for memory safety.
+- **Model Saving**: Automatically saves the version with the best validation RMSE as `best_model.pt`.
+
+### ✅ Verification
+- Ran training for 20 epochs on the Davis dataset.
+- Achieved a reduction in MSE loss and saved the final model.
+- The model successfully generalizes to the test set, producing $pK_d$ predictions for novel drug-target pairs.

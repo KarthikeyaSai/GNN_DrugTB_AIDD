@@ -41,4 +41,15 @@ Phase 3 is complete when `python src/explain.py` successfully executes and outpu
 ---
 
 ## 2. Work Completed in Phase 3
-*(This section will be updated once implementation is complete)*
+
+### ✅ Model Wrapper (`src/explain.py`)
+- **GNNWrapper**: Implemented a PyTorch `nn.Module` wrapper that isolates the drug atom features (`drug.x`) as the sole input for gradient-based attribution. It handles the reconstruction of PyTorch Geometric `Batch` objects during the forward pass, ensuring compatibility with `Captum`.
+
+### ✅ Integrated Gradients Integration
+- **IG Algorithm**: Configured `captum.attr.IntegratedGradients` with 50 interpolation steps and a zero-tensor baseline.
+- **Attribution Aggregation**: Successfully implemented a method to sum the 54-dimensional feature attributions into a single interpretability score per atom.
+
+### ✅ Verification
+- Ran the `src/explain.py` script on test samples from the Davis dataset.
+- Verified that the script identifies specific atoms (e.g., Sulfur in Sulfonamides, Nitrogens in Pyrimidines) that contribute most significantly to the predicted binding affinity.
+- Confirmed that both positive (increasing affinity) and negative (decreasing affinity) contributions are correctly identified and attributed.
