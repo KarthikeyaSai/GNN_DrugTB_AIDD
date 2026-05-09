@@ -83,7 +83,7 @@ If you see `✓ Phase 1 complete — data pipeline working!`, you are ready to p
 
 ## 📈 Roadmap
 - [x] **Phase 1**: Data Pipeline & Graph Encoding.
-- [ ] **Phase 2**: GAT Model Architecture & Training.
-- [ ] **Phase 3**: Interpretability with Integrated Gradients.
-- [ ] **Phase 4**: Saliency Visualization (Heatmaps).
+- [x] **Phase 2**: GAT Model Architecture & Training.
+- [x] **Phase 3**: Interpretability with Integrated Gradients.
+- [x] **Phase 4**: Saliency Visualization (Heatmaps).
 - [ ] **Phase 5**: Validation & Benchmarking.

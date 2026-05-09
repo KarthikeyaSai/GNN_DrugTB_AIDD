@@ -40,21 +40,28 @@ Train the model (saves the best version to `best_model.pt`):
 python src/train.py
 ```
 
-### Interpretability (Phase 3)
-Generate atom-level attribution scores for the test set:
+### Interpretability (Phases 3 & 4)
+Generate atom-level attribution scores:
 ```bash
 python src/explain.py
+```
+Generate molecular saliency heatmaps:
+```bash
+python src/visualize.py
 ```
 
 ## 📂 Project Structure
 - `data/`: Download scripts and processed CSVs.
+- `reports/`: Generated figures, plots, and heatmaps.
 - `src/`: Core logic.
   - `drug_graph.py`: SMILES $\rightarrow$ Molecular Graph.
   - `protein_encoder.py`: AA Sequence $\rightarrow$ Residue Graph.
   - `dataset.py`: PyTorch Dataset/DataLoader.
   - `model.py`: GAT & MLP architecture.
   - `train.py`: Training and evaluation loops.
+  - `evaluate_plots.py`: Performance metrics plotting.
   - `explain.py`: Integrated Gradients implementation.
+  - `visualize.py`: Molecular heatmap generation.
 
 ## 📏 Development Conventions
 
