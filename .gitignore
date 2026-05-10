@@ -152,12 +152,10 @@ cython_debug/
 .vscode/
 
 # Project Specific
-gnn_dti/data/raw/
-gnn_dti/data/davis/
-gnn_dti/data/davis_processed.csv
-gnn_dti/data/*.csv
-gnn_dti/data/*.zip
-gnn_dti/venv/
+data/
+*.pt
+train_history.csv
+reports/figures/heatmaps/*.png
 
 # macOS
 .DS_Store
