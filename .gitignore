@@ -154,6 +154,7 @@ cython_debug/
 # Project Specific
 data/
 *.pt
+!best_model.pt
 train_history.csv
 reports/figures/heatmaps/*.png
 
